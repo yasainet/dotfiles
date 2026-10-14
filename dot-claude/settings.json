@@ -44,6 +44,15 @@
             "command": "bash ~/ghq/github.com/yasainet/dotfiles/dot-claude/hooks/guard.sh"
           }
         ]
+      },
+      {
+        "matcher": "Bash|Read|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/ghq/github.com/yasainet/dotfiles/dot-claude/hooks/supabase-rule.sh"
+          }
+        ]
       }
     ],
     "SessionStart": [

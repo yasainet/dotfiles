@@ -1,8 +1,3 @@
----
-paths:
-  - "**/supabase/**"
----
-
 # Supabase Rules
 
 - Supabase / Supabase CLI についてのルール。
