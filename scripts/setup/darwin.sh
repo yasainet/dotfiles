@@ -386,7 +386,6 @@ main() {
   install_cli_tools
   install_gui_apps
   install_nvm
-  install_textlint
   setup_bat_theme
   install_herdr_plugins
   link_claude_code

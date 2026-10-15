@@ -6,7 +6,6 @@ return {
       "stylua",
       "prettierd",
       "shellcheck",
-      "markdownlint-cli2",
       "taplo",
       "shfmt",
       "hadolint",

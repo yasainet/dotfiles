@@ -128,7 +128,6 @@ main() {
   set_default_shell
   install_zsh_plugins
   install_nvm
-  install_textlint
   setup_bat_theme
   install_herdr_plugins
 }
