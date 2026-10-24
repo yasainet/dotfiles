@@ -326,9 +326,6 @@ install_npm_globals() {
     @datadog/datadog-ci \
     @google/clasp \
     @involvex/youtube-music-cli
-  npm install -g --allow-remote=all \
-    @deepseek-ai/dsh@0.2.0-rc.2 \
-    @deepseek-harness-tui/dsh-tui@0.14.0
   echo "  [done] npm globals setup complete"
 }
 
@@ -354,15 +351,6 @@ link_claude_code_skills() {
     [ -e "$skill" ] || continue
     link "${skill%/}" "$HOME/.claude/skills/$(basename "$skill")"
   done
-}
-
-# ====================
-# dsh
-# ====================
-link_dsh() {
-  echo "Linking dsh config..."
-  mkdir -p "$HOME/.dsh/profiles"
-  link "$DOTFILES/dot-dsh/profiles/dsh-tui" "$HOME/.dsh/profiles/dsh-tui"
 }
 
 # ====================
@@ -402,7 +390,6 @@ main() {
   setup_bat_theme
   install_herdr_plugins
   link_claude_code
-  link_dsh
   link_opencode
 
   start_tailscaled

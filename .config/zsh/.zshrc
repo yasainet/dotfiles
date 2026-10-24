@@ -96,15 +96,6 @@ y() {
   command rm -f -- "$tmp"
 }
 
-# dsh-tui
-dsh-tui() {
-  local ctl='~/.local/bin/llmctl'
-  ssh mbp2023 "$ctl up" || return
-  # llama.cpp takes no auth, but dsh refuses to start a provider without a key
-  LLAMACPP_API_KEY="${LLAMACPP_API_KEY:-dummy}" command dsh-tui "$@"
-}
-dst() { dsh-tui "$@" }
-
 # opencode
 opencode() {
   curl -sf -m 2 http://127.0.0.1:18080/health >/dev/null \
