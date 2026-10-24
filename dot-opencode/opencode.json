@@ -1,0 +1,44 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "llamacpp": {
+      "name": "llama.cpp",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:18080/v1"
+      },
+      "models": {
+        "Qwen3.8-Flash-Next-Uncensored": {
+          "name": "Qwen3.8-Flash-Next-Uncensored",
+          "capabilities": {
+            "tools": true,
+            "temperature": false,
+            "reasoning": {
+              "supported": true,
+              "effort": ["low", "medium", "xhigh"]
+            },
+            "input": ["text", "image"],
+            "output": ["text"]
+          },
+          "compatibility": {
+            "reasoningField": "reasoning_content"
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "settings": {
+            "reasoningEffort": "medium"
+          },
+          "variants": [
+            { "id": "off", "body": { "chat_template_kwargs": { "enable_thinking": false } } },
+            { "id": "low", "settings": { "reasoningEffort": "low" } },
+            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
+            { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+          ]
+        }
+      }
+    }
+  },
+  "model": "llamacpp/Qwen3.8-Flash-Next-Uncensored"
+}

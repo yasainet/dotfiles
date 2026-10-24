@@ -366,6 +366,19 @@ link_dsh() {
 }
 
 # ====================
+# opencode
+# ====================
+link_opencode() {
+  echo "Linking opencode config..."
+  mkdir -p "$HOME/.config/opencode"
+  local file
+  for file in "$DOTFILES"/dot-opencode/*; do
+    [ -f "$file" ] || continue
+    link "$file" "$HOME/.config/opencode/$(basename "$file")"
+  done
+}
+
+# ====================
 # Manual setup
 # ====================
 #
@@ -390,6 +403,7 @@ main() {
   install_herdr_plugins
   link_claude_code
   link_dsh
+  link_opencode
 
   start_tailscaled
   setup_llm_forward
