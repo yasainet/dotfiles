@@ -31,7 +31,10 @@
             "reasoningEffort": "medium"
           },
           "variants": [
-            { "id": "off", "body": { "chat_template_kwargs": { "enable_thinking": false } } },
+            {
+              "id": "off",
+              "body": { "chat_template_kwargs": { "enable_thinking": false } }
+            },
             { "id": "low", "settings": { "reasoningEffort": "low" } },
             { "id": "medium", "settings": { "reasoningEffort": "medium" } },
             { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
@@ -40,5 +43,6 @@
       }
     }
   },
-  "model": "llamacpp/Qwen3.8-Flash-Next-Uncensored"
+  "model": "llamacpp/Qwen3.8-Flash-Next-Uncensored",
+  "default_agent": "plan"
 }

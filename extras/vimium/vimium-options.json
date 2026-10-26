@@ -38,10 +38,6 @@
     },
     {
       "passKeys": "",
-      "pattern": "https?://api.*"
-    },
-    {
-      "passKeys": "",
       "pattern": "https://www.reddit.com/*"
     },
     {
