@@ -197,6 +197,8 @@ install_gui_apps() {
 
   # Privacy
   brew install --cask proton-pass
+  brew install --cask 1password
+  brew install --cask 1password-cli
   brew install --cask mullvad-vpn
 }
 
