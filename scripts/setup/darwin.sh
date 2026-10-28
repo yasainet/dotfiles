@@ -248,7 +248,15 @@ configure_system() {
 # ====================
 start_tailscaled() {
   echo "Starting tailscaled..."
-  sudo brew services start tailscale
+  local label="com.yasainet.tailscaled"
+  local plist="/Library/LaunchDaemons/$label.plist"
+
+  sudo brew services stop tailscale 2>/dev/null || true
+  sudo install -d -o root -g wheel -m 755 /usr/local/libexec
+  sudo install -o root -g wheel -m 755 "$DOTFILES/.config/launchd/tailscaled.sh" /usr/local/libexec/tailscaled-launcher
+  sudo install -o root -g wheel -m 644 "$DOTFILES/.config/launchd/$label.plist" "$plist"
+  sudo launchctl bootout "system/$label" 2>/dev/null || true
+  sudo launchctl bootstrap system "$plist"
 }
 
 # ====================
