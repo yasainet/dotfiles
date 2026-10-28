@@ -123,6 +123,5 @@
     "soft_deny": [],
     "environment": [],
     "classifyAllShell": false
-  },
-  "model": "fable"
+  }
 }
