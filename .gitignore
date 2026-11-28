@@ -4,6 +4,7 @@
 .config/zsh/completions/
 .worktrees/
 .config/ghostty/images/
+.config/karabiner/automatic_backups/
 
 # Files
 *.local
