@@ -10,6 +10,7 @@ export LC_CTYPE='en_US.UTF-8'
 export GIT_MERGE_AUTOEDIT=no
 export LESSHISTFILE=-
 export NODE_NO_WARNINGS=1
+[[ -d /opt/homebrew/opt/openjdk ]] && export JAVA_HOME="/opt/homebrew/opt/openjdk/libexec/openjdk.jdk/Contents/Home"
 if [[ "$OSTYPE" != "darwin"* ]] && ! infocmp "$TERM" &>/dev/null 2>&1; then
   export TERM=xterm-256color
 fi

@@ -37,6 +37,7 @@ trust_third_party_taps() {
     shuntaka9576/tap
     ysmx/cooviewer
     jannis-baum/tap
+    mobile-dev-inc/tap
   )
   for tap in "${taps[@]}"; do
     brew tap "$tap"
@@ -96,6 +97,9 @@ install_cli_tools() {
   # adb
   brew install --cask android-platform-tools
   brew install --cask android-commandlinetools
+
+  # Maestro (mobile UI testing; JAVA_HOME is set in .zshrc)
+  brew install mobile-dev-inc/tap/maestro
 
   # Terraform
   brew install hashicorp/tap/terraform
