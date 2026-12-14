@@ -52,6 +52,15 @@ else
   alias bat='batcat'
 fi
 
+# bat: the theme cache is tied to the bat version, rebuild it after an upgrade
+() {
+  local cmd=${commands[bat]:-${commands[batcat]}}
+  [[ -n $cmd ]] || return
+  local meta=${XDG_CACHE_HOME:-$HOME/.cache}/bat/metadata.yaml
+  local ver=${"$($cmd --version)"[(w)2]}
+  [[ -r $meta && "$(<$meta)" == *"bat_version: $ver"$'\n'* ]] || $cmd cache --build >/dev/null
+}
+
 # Functions
 cd() {
   builtin cd "$@"

@@ -146,13 +146,8 @@ setup_bat_theme() {
     return
   fi
 
-  BAT_CONFIG_DIR="$($BAT_CMD --config-dir)"
-  mkdir -p "$BAT_CONFIG_DIR/themes"
-
-  THEME_URL="https://raw.githubusercontent.com/folke/tokyonight.nvim/main/extras/sublime/tokyonight_night.tmTheme"
-  curl -sL "$THEME_URL" -o "$BAT_CONFIG_DIR/themes/tokyonight_night.tmTheme"
-  echo "  [download] tokyonight_night.tmTheme"
-
+  # The theme is tracked in .config/bat/themes
+  # Source: folke/tokyonight.nvim extras/sublime/tokyonight_night.tmTheme
   $BAT_CMD cache --build
   echo "  [done] bat theme setup complete"
 }
