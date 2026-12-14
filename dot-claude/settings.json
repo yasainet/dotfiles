@@ -121,6 +121,10 @@
   "skipAutoPermissionPrompt": true,
   "useAutoModeDuringPlan": true,
   "autoMode": {
+    "allow": [
+      "$defaults",
+      "Read-only database queries are allowed in any environment."
+    ],
     "soft_deny": [],
     "environment": [],
     "classifyAllShell": false
