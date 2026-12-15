@@ -89,6 +89,11 @@ ShowStatusBar = true
 # Cmd+Q で Finder を終了できるようにする (終了中は Cmd+Tab にも現れない)
 QuitMenuItem = true
 
+[bootstrap.macos.defaults."com.apple.usernotificationsd"]
+# iPhone ミラーリング経由の通知を Mac に表示しない
+# (System Settings > Notifications > Allow notifications from iPhone: OFF)
+"RemoteNotifications.isEnabled" = false
+
 # Symbolic hotkeys
 # Notification Center
 [[bootstrap.macos.defaults_entries]]
