@@ -114,6 +114,20 @@ opencode() {
   command opencode "$@"
 }
 
+# hermes (mbp2023 の llama-server を頭脳にする常駐エージェント)
+# 導入: curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+# 設定: hermes config set model.provider custom
+#       hermes config set model.base_url http://127.0.0.1:18080/v1
+#       hermes config set model.default main
+#       hermes config set model.context_length 262144
+# 削除: rm -rf ~/.hermes ~/.local/bin/hermes
+hermes() {
+  curl -sf -m 2 http://127.0.0.1:18080/health >/dev/null \
+    || ssh -o ConnectTimeout=5 mbp2023 '~/.local/bin/llmctl up' \
+    || return
+  command hermes "$@"
+}
+
 # Completions
 if [[ "$OSTYPE" == "darwin"* ]]; then
   # macOS
