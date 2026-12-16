@@ -169,7 +169,7 @@ install_gui_apps() {
 
   # Browser
   brew install --cask google-chrome
-  brew install --cask google-chrome@beta
+  brew install --cask firefox
   brew install --cask tor-browser
 
   # Productivity
@@ -203,7 +203,6 @@ install_gui_apps() {
   brew install --cask proton-pass
   brew install --cask 1password
   brew install --cask 1password-cli
-  brew install --cask mullvad-vpn
 }
 
 # ====================
@@ -261,6 +260,46 @@ start_tailscaled() {
   sudo install -o root -g wheel -m 644 "$DOTFILES/.config/launchd/$label.plist" "$plist"
   sudo launchctl bootout "system/$label" 2>/dev/null || true
   sudo launchctl bootstrap system "$plist"
+}
+
+# ====================
+# wireproxy
+# ====================
+# Not in Homebrew. Pin the version and the sha256 of the release tarball.
+install_wireproxy() {
+  echo "Installing wireproxy..."
+  local version="v1.1.3"
+  local sha256="28d34342c48c309b628d9c06ab4efc05b82fba49821f360605c02139c02547a5"
+  local tmp
+  tmp=$(mktemp -d)
+
+  curl -fsSL -o "$tmp/wireproxy.tar.gz" \
+    "https://github.com/windtf/wireproxy/releases/download/$version/wireproxy_darwin_arm64.tar.gz"
+  echo "$sha256  $tmp/wireproxy.tar.gz" | shasum -a 256 -c -
+  tar -xzf "$tmp/wireproxy.tar.gz" -C "$tmp" wireproxy
+  install -d -m 755 "$HOME/.local/bin"
+  install -m 755 "$tmp/wireproxy" "$HOME/.local/bin/wireproxy"
+  trash "$tmp"
+}
+
+# Link only wireproxy.conf. mullvad.conf next to it holds the private key.
+start_wireproxy() {
+  echo "Starting wireproxy..."
+  local label="com.yasainet.wireproxy"
+  local plist="$HOME/Library/LaunchAgents/$label.plist"
+  local dir="$HOME/.config/wireproxy"
+
+  install -d -m 700 "$dir"
+  link "$DOTFILES/.config/launchd/wireproxy.conf" "$dir/wireproxy.conf"
+  if [ ! -f "$dir/mullvad.conf" ]; then
+    echo "  [skip] $dir/mullvad.conf not found (mullvad.net > WireGuard configuration)"
+    return
+  fi
+
+  mkdir -p "$HOME/Library/LaunchAgents"
+  cp "$DOTFILES/.config/launchd/$label.plist" "$plist"
+  launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$plist"
 }
 
 # ====================
@@ -407,6 +446,8 @@ main() {
   link_opencode
 
   start_tailscaled
+  install_wireproxy
+  start_wireproxy
   setup_llm_forward
   install_npm_globals
   configure_bundler

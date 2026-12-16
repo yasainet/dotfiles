@@ -94,6 +94,26 @@ QuitMenuItem = true
 # (System Settings > Notifications > Allow notifications from iPhone: OFF)
 "RemoteNotifications.isEnabled" = false
 
+# Firefox: 全ての通信を wireproxy に通す (about:policies で確認)
+[bootstrap.macos.defaults."org.mozilla.firefox"]
+EnterprisePoliciesEnabled = true
+Proxy__Mode = "manual"
+Proxy__SOCKSProxy = "127.0.0.1:1080"
+Proxy__SOCKSVersion = 5
+# 名前解決も proxy の先で行う
+Proxy__UseProxyForDNS = true
+Proxy__Locked = true
+DNSOverHTTPS__Enabled = false
+DNSOverHTTPS__Locked = true
+# WebRTC は proxy を通らない UDP を使うので止める
+"Preferences__media.peerconnection.enabled__Value" = false
+"Preferences__media.peerconnection.enabled__Status" = "locked"
+# proxy が落ちたときに直接の回線へ切り替えない
+"Preferences__network.proxy.failover_direct__Value" = false
+"Preferences__network.proxy.failover_direct__Status" = "locked"
+"Preferences__network.proxy.allow_bypass__Value" = false
+"Preferences__network.proxy.allow_bypass__Status" = "locked"
+
 # Symbolic hotkeys
 # Notification Center
 [[bootstrap.macos.defaults_entries]]
