@@ -2,6 +2,18 @@
   "exclusionRules": [
     {
       "passKeys": "",
+      "pattern": "http://127.0.0.1:3000/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "http://127.0.0.1:54323/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "http://127.0.0.1:54324/*"
+    },
+    {
+      "passKeys": "",
       "pattern": "https?://mail.google.com/*"
     },
     {
@@ -14,11 +26,11 @@
     },
     {
       "passKeys": "",
-      "pattern": "https?://www.threads.com/*"
+      "pattern": "https?://www.facebook.com/*"
     },
     {
       "passKeys": "",
-      "pattern": "https?://www.facebook.com/*"
+      "pattern": "https?://www.threads.com/*"
     },
     {
       "passKeys": "",
@@ -30,19 +42,7 @@
     },
     {
       "passKeys": "",
-      "pattern": "http://127.0.0.1:54323/*"
-    },
-    {
-      "passKeys": "",
-      "pattern": "http://127.0.0.1:54324/*"
-    },
-    {
-      "passKeys": "",
       "pattern": "https://www.reddit.com/*"
-    },
-    {
-      "passKeys": "",
-      "pattern": "http://127.0.0.1:18000/*"
     }
   ],
   "keyMappings": "unmapAll\nmap j scrollDown\nmap k scrollUp\nmap gg scrollToTop\nmap G scrollToBottom",
