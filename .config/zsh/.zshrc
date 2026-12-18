@@ -106,15 +106,6 @@ y() {
   command rm -f -- "$tmp"
 }
 
-# opencode
-opencode() {
-  curl -sf -m 2 http://127.0.0.1:18080/health >/dev/null \
-    || ssh -o ConnectTimeout=5 mbp2023 '~/.local/bin/llmctl up' \
-    || return
-  command opencode "$@"
-}
-
-
 # Completions
 if [[ "$OSTYPE" == "darwin"* ]]; then
   # macOS
