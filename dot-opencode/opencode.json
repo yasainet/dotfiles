@@ -15,10 +15,19 @@
             "temperature": false,
             "reasoning": {
               "supported": true,
-              "effort": ["low", "medium", "xhigh"]
+              "effort": [
+                "low",
+                "medium",
+                "xhigh"
+              ]
             },
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           },
           "compatibility": {
             "reasoningField": "reasoning_content"
@@ -33,16 +42,96 @@
           "variants": [
             {
               "id": "off",
-              "body": { "chat_template_kwargs": { "enable_thinking": false } }
+              "body": {
+                "chat_template_kwargs": {
+                  "enable_thinking": false
+                }
+              }
             },
-            { "id": "low", "settings": { "reasoningEffort": "low" } },
-            { "id": "medium", "settings": { "reasoningEffort": "medium" } },
-            { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } }
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "xhigh",
+              "settings": {
+                "reasoningEffort": "xhigh"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "openuncensored": {
+      "name": "OpenUncensored",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.openuncensored.com/v1",
+        "apiKey": "{file:/Users/yasainet/.config/opencode/.openuncensored-key}",
+        "headers": {
+          "X-OU-Compliance": "zdr"
+        }
+      },
+      "models": {
+        "deepseek-v4.1-flash-1214-uncensored": {
+          "name": "DeepSeek V4.1 Flash 1214 Uncensored",
+          "capabilities": {
+            "tools": true,
+            "temperature": true,
+            "reasoning": {
+              "supported": true,
+              "effort": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "compatibility": {
+            "reasoningField": "reasoning"
+          },
+          "limit": {
+            "context": 1048576,
+            "output": 65536
+          },
+          "variants": [
+            {
+              "id": "low",
+              "settings": {
+                "reasoningEffort": "low"
+              }
+            },
+            {
+              "id": "medium",
+              "settings": {
+                "reasoningEffort": "medium"
+              }
+            },
+            {
+              "id": "high",
+              "settings": {
+                "reasoningEffort": "high"
+              }
+            }
           ]
         }
       }
     }
   },
-  "model": "llamacpp/Qwen3.8-Flash-Next-Uncensored",
+  "model": "openuncensored/deepseek-v4.1-flash-1214-uncensored",
   "default_agent": "plan"
 }
