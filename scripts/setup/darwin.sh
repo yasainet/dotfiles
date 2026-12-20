@@ -77,7 +77,6 @@ install_cli_tools() {
   brew install cloudflare-wrangler
   brew install tailscale
   brew install yt-dlp
-  brew install mpv
   brew install lua-language-server
   brew install tree-sitter-cli
   brew install tailspin
