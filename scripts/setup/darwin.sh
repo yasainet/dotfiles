@@ -200,7 +200,6 @@ install_gui_apps() {
   brew install --cask ysmx/cooviewer/cooviewer
 
   # Privacy
-  brew install --cask proton-pass
   brew install --cask 1password
   brew install --cask 1password-cli
 }
