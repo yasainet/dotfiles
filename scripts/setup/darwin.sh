@@ -365,6 +365,7 @@ link_claude_code() {
   link "$DOTFILES/dot-claude/settings.json" "$HOME/.claude/settings.json"
   link "$DOTFILES/dot-claude/keybindings.json" "$HOME/.claude/keybindings.json"
   link "$DOTFILES/dot-claude/rules" "$HOME/.claude/rules"
+  link "$DOTFILES/dot-claude/hooks" "$HOME/.claude/hooks"
   link_claude_code_skills
   link "$DOTFILES/dot-claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
 }
