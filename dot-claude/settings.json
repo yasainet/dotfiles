@@ -4,7 +4,6 @@
     "ask": [
       "Edit(**/supabase/migrations/*.sql)",
       "Bash(gh pr merge:*)",
-      "Bash(supabase db push:*)",
       "Bash(supabase db reset*)"
     ],
     "defaultMode": "auto"
