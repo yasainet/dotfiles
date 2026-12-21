@@ -28,10 +28,21 @@ ApplePressAndHoldEnabled = false
 NSAutomaticSpellingCorrectionEnabled = false
 # Keyboard: 単語の自動大文字化 OFF
 NSAutomaticCapitalizationEnabled = false
+# Keyboard: インライン予測テキスト OFF
+NSAutomaticInlinePredictionEnabled = false
+# Keyboard: スペースバーを2回押してピリオドを入力 OFF
+NSAutomaticPeriodSubstitutionEnabled = false
+# Keyboard: 提案返信の表示 OFF
+NSSmartReplyEnabled = false
 # Window: タイトルバーダブルクリックでウィンドウを画面いっぱいに広げる
 AppleActionOnDoubleClick = "Fill"
 # Finder: 全ての拡張子を表示
 AppleShowAllExtensions = true
+
+# 入力メニュー
+[bootstrap.macos.defaults."com.apple.TextInputMenu"]
+# メニューバーに入力メニューを表示
+visible = true
 
 # Trackpad (内蔵)
 [bootstrap.macos.defaults."com.apple.AppleMultitouchTrackpad"]
