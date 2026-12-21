@@ -14,6 +14,19 @@ vim.opt.swapfile = false
 
 -- Clipboard
 vim.opt.clipboard = "unnamedplus"
+-- ssh 先では pbcopy が remote 側の clipboard に書くため、OSC 52 で手元の terminal に送る
+-- herdr machine 経由の pane には SSH_TTY が無く、SSH_CONNECTION だけがある
+if vim.env.SSH_CONNECTION or vim.env.SSH_TTY then
+  local osc52 = require("vim.ui.clipboard.osc52")
+  local function paste()
+    return { vim.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+  end
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
 
 -- UI
 vim.o.winborder = "rounded"
