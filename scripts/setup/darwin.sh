@@ -171,6 +171,8 @@ install_gui_apps() {
 
   # Browser
   brew install --cask google-chrome
+  # Agent-only browser, driven by dot-claude/mcp/chrome-devtools.sh.
+  brew install --cask google-chrome@beta
   brew install --cask firefox
   brew install --cask tor-browser
 
@@ -368,8 +370,19 @@ link_claude_code() {
   link "$DOTFILES/dot-claude/keybindings.json" "$HOME/.claude/keybindings.json"
   link "$DOTFILES/dot-claude/rules" "$HOME/.claude/rules"
   link "$DOTFILES/dot-claude/hooks" "$HOME/.claude/hooks"
+  link "$DOTFILES/dot-claude/mcp" "$HOME/.claude/mcp"
   link_claude_code_skills
   link "$DOTFILES/dot-claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
+  register_claude_code_mcp
+}
+
+# User scope MCP servers live in ~/.claude.json, which is not linked.
+register_claude_code_mcp() {
+  if claude mcp get chrome-devtools &>/dev/null; then
+    echo "  [skip] mcp chrome-devtools (already registered)"
+  else
+    claude mcp add -s user chrome-devtools -- "$HOME/.claude/mcp/chrome-devtools.sh"
+  fi
 }
 
 link_claude_code_skills() {
