@@ -130,12 +130,6 @@ width = "100%"
 height = "100%"
 
 [[keys.command]]
-key = "prefix+ctrl+p"
-type = "shell"
-command = 'herdr pane send-text "$HERDR_ACTIVE_PANE_ID" "$(pbpaste | sed "s/^  //; s/^/> /")"'
-description = "quote clipboard"
-
-[[keys.command]]
 key = "prefix+ctrl+k"
 type = "shell"
 command = 'herdr pane send-keys "$HERDR_ACTIVE_PANE_ID" ctrl+l'

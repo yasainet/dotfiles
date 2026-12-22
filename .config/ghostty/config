@@ -66,9 +66,6 @@ keybind = ctrl+bracket_left=text:\x02[
 keybind = cmd+k=unbind
 keybind = cmd+k=text:\x02\x0b
 
-# Cmd+p -> quote selection (herdr prefix+ctrl+p)
-keybind = cmd+p=text:\x02\x10
-
 # --- tab ---
 
 # Cmd+t -> new tab (herdr prefix+c)
