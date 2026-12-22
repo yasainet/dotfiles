@@ -11,7 +11,8 @@ local function quote(text)
 		line = line:gsub("^  ", "")
 		lines[#lines + 1] = line == "" and ">" or "> " .. line
 	end
-	return table.concat(lines, "\n")
+	-- End with a blank line so the cursor lands where the reply starts.
+	return table.concat(lines, "\n") .. "\n\n"
 end
 
 local hotkey = hs.hotkey.new({ "cmd" }, "p", function()
