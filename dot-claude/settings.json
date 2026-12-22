@@ -44,6 +44,16 @@
         ]
       },
       {
+        "matcher": "mcp__chrome-devtools__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/ghq/github.com/yasainet/dotfiles/dot-claude/hooks/chrome-launch.sh",
+            "timeout": 30
+          }
+        ]
+      },
+      {
         "matcher": "Bash|Read|Write|Edit",
         "hooks": [
           {
