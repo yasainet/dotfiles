@@ -56,6 +56,15 @@
     ],
     "SessionStart": [
       {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh ~/ghq/github.com/yasainet/dotfiles/dot-claude/hooks/session-host.sh"
+          }
+        ]
+      },
+      {
         "matcher": "*",
         "hooks": [
           {
