@@ -150,6 +150,9 @@ install_cli_tools() {
   if ! command -v claude &>/dev/null; then
     curl -fsSL https://claude.ai/install.sh | bash
   fi
+
+  # opencode
+  brew install anomalyco/tap/opencode-v2
 }
 
 # ====================
