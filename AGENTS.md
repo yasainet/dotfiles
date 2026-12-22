@@ -4,9 +4,9 @@ Personal dotfiles for macOS and Linux.
 
 ## Summary
 
-- `~/dotfiles/.config` -> `~/.config`
-- `~/dotfiles/dot-claude` -> `~/.claude`
-- `~/dotfiles/dot-opencode` -> `~/.config/opencode`
+- `.config/*` -> `~/.config/*`
+- `dot-claude/*` -> `~/.claude/*` (macOS only, linked item by item)
+- `dot-opencode/*` -> `~/.config/opencode/*` (macOS only, linked item by item)
 
 ## Environments
 

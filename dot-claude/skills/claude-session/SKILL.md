@@ -10,5 +10,5 @@ disable-model-invocation: true
 以下を bash tool で実行して、session id を出力せよ。
 
 ```bash
-echo "${CLAUDE_CODE_SESSION_ID:-$PI_SESSION_ID}"
+echo "$CLAUDE_CODE_SESSION_ID"
 ```

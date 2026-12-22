@@ -11,7 +11,7 @@ error が出たら「意図」に寄せて直せ。規約の裏をかいて黙�
 
 unit は pure layer（utils / schemas）の 入力 → 出力を仕様から網羅することに徹せよ。
 
-TDD で RED-first とせよ。pure 層は unit を先に失敗させてから実装する (test-driven-development skill と接続する)。
+TDD で RED-first とせよ。pure 層は unit を先に失敗させてから実装する。
 
 ## 位置
 

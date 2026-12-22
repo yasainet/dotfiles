@@ -11,7 +11,7 @@ error が出たら「意図」に寄せて直せ。規約の裏をかいて黙�
 
 e2e は entry（配線）を本物の依存越しに 1 本通すことに徹せよ。網羅は unit の仕事。
 
-TDD で RED-first とせよ。配線層は e2e を先に失敗させてから実装する (test-driven-development skill と接続する)。
+TDD で RED-first とせよ。配線層は e2e を先に失敗させてから実装する。
 
 ## 位置
 
