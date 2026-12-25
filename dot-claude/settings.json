@@ -1,11 +1,7 @@
 {
   "permissions": {
     "allow": ["Read(//Users/yasainet/ghq/**)"],
-    "ask": [
-      "Edit(**/supabase/migrations/*.sql)",
-      "Bash(gh pr merge:*)",
-      "Bash(supabase db reset*)"
-    ],
+    "ask": ["Edit(**/supabase/migrations/*.sql)", "Bash(supabase db reset*)"],
     "defaultMode": "auto"
   },
   "fallbackModel": [],
@@ -176,5 +172,6 @@
     "soft_deny": [],
     "environment": [],
     "classifyAllShell": false
-  }
+  },
+  "model": "fable"
 }
