@@ -167,7 +167,8 @@
   "autoMode": {
     "allow": [
       "$defaults",
-      "Read-only database queries are allowed in any environment."
+      "Read-only database queries are allowed in any environment.",
+      "Reading public X (Twitter) posts via fxtwitter.com is allowed."
     ],
     "soft_deny": [],
     "environment": [],
