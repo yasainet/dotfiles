@@ -186,9 +186,6 @@ install_gui_apps() {
   # AI
   brew install --cask claude
 
-  # Creative
-  brew install --cask adobe-creative-cloud
-
   # Development
   brew install --cask orbstack
   brew install --cask ngrok
