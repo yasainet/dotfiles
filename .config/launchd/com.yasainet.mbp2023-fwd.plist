@@ -14,6 +14,10 @@
     <string>ServerAliveInterval=15</string>
     <string>-o</string>
     <string>ServerAliveCountMax=3</string>
+    <string>-o</string>
+    <string>ConnectTimeout=10</string>
+    <string>-o</string>
+    <string>ExitOnForwardFailure=yes</string>
     <string>mbp2023-fwd</string>
   </array>
   <key>RunAtLoad</key>
